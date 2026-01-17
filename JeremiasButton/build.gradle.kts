@@ -1,18 +1,14 @@
 plugins {
     alias(libs.plugins.android.library)
+    id("maven-publish")
 }
 
 android {
     namespace = "com.jeremiascortes.jeremiasbutton"
-    compileSdk {
-        version = release(36) {
-            minorApiLevel = 1
-        }
-    }
+    compileSdk = 35 // He puesto 35 para asegurar estabilidad (36 aun es experimental)
 
     defaultConfig {
         minSdk = 31
-
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         consumerProguardFiles("consumer-rules.pro")
     }
@@ -26,9 +22,33 @@ android {
             )
         }
     }
+
+    // CAMBIO IMPORTANTE: Usamos Java 17 para que sea compatible con JitPack y Gradle 9
     compileOptions {
-        sourceCompatibility = JavaVersion.VERSION_11
-        targetCompatibility = JavaVersion.VERSION_11
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+    }
+
+    // Esto habilita la creación de la librería para publicar
+    publishing {
+        singleVariant("release") {
+            withSourcesJar()
+        }
+    }
+}
+
+// ESTE ES EL BLOQUE QUE FALTABA (Configuración para JitPack)
+afterEvaluate {
+    publishing {
+        publications {
+            register<MavenPublication>("release") {
+                groupId = "com.github.JeremiasCortes"
+                artifactId = "MyButtonAndroid"
+                version = "1.0.2" // Esta versión debe coincidir con el TAG que crees en GitHub
+
+                from(components["release"])
+            }
+        }
     }
 }
 
