@@ -23,7 +23,7 @@ android {
         }
     }
 
-    // CAMBIO IMPORTANTE: Usamos Java 17 para que sea compatible con JitPack y Gradle 9
+    // CAMBIO IMPORTANTE: Usamos Java 17 para que sea compatible con JitPack y Gradle 8
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
@@ -44,7 +44,7 @@ afterEvaluate {
             register<MavenPublication>("release") {
                 groupId = "com.github.JeremiasCortes"
                 artifactId = "MyButtonAndroid"
-                version = "1.0.2" // Esta versión debe coincidir con el TAG que crees en GitHub
+                version = "1.0.4" // Esta versión debe coincidir con el TAG que crees en GitHub
 
                 from(components["release"])
             }

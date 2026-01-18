@@ -1,2 +1,6 @@
 jdk:
   - openjdk17
+
+# Configuración para asegurar que JitPack use JDK 17
+environment:
+  JDK: "17"
